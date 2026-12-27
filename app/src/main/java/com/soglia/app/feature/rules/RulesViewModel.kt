@@ -47,10 +47,7 @@ class RulesViewModel @Inject constructor(
     val uiState: StateFlow<RulesUiState> = _uiState.asStateFlow()
 
     init {
-        viewModelScope.launch {
-            val apps = installedAppsProvider.getLaunchableApps()
-            _uiState.update { it.copy(installedApps = apps) }
-        }
+        refreshInstalledApps()
         viewModelScope.launch {
             combine(
                 focusRepository.rulesFlow,
@@ -159,6 +156,55 @@ class RulesViewModel @Inject constructor(
             val result = deleteRuleUseCase(rule)
             if (result.isFailure) {
                 _uiState.update { it.copy(lockedMessageFlag = true) }
+            }
+        }
+    }
+
+    fun refreshInstalledApps() {
+        viewModelScope.launch {
+            val apps = installedAppsProvider.getLaunchableApps()
+            _uiState.update { it.copy(installedApps = apps) }
+        }
+    }
+
+    fun toggleDistractingPackage(packageName: String) {
+        val state = _uiState.value
+        val isRemoving = packageName in state.distractingPackages
+        if (isRemoving) {
+            val lockedByHard = state.activeSessions.any {
+                it.protectionLevel == ProtectionLevel.HARD && packageName in it.targetPackages
+            }
+            if (lockedByHard) {
+                _uiState.update { it.copy(lockedMessageFlag = true) }
+                return
+            }
+        }
+        viewModelScope.launch {
+            val updatedDistracting = if (isRemoving) {
+                state.distractingPackages - packageName
+            } else {
+                state.distractingPackages + packageName
+            }
+            focusRepository.setDistractingPackages(updatedDistracting)
+            // Automatically remove from always-allowed if the user marks it distracting
+            if (!isRemoving && packageName in state.alwaysAllowedPackages) {
+                focusRepository.setAlwaysAllowedPackages(state.alwaysAllowedPackages - packageName)
+            }
+        }
+    }
+
+    fun selectGroupAsDistracting(preset: AppGroupPreset) {
+        val state = _uiState.value
+        val groupPkgs = state.installedApps
+            .filter { it.suggestedGroup == preset }
+            .map { it.packageName }
+            .toSet()
+        if (groupPkgs.isEmpty()) return
+        viewModelScope.launch {
+            focusRepository.setDistractingPackages(state.distractingPackages + groupPkgs)
+            val overlap = state.alwaysAllowedPackages.intersect(groupPkgs)
+            if (overlap.isNotEmpty()) {
+                focusRepository.setAlwaysAllowedPackages(state.alwaysAllowedPackages - overlap)
             }
         }
     }

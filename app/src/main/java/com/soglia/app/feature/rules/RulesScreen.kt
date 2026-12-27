@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -45,6 +46,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -60,6 +62,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soglia.app.R
 import com.soglia.app.core.designsystem.AmberContainer
@@ -89,7 +94,20 @@ fun RulesScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var selectedTab by remember { mutableIntStateOf(0) }
+    var appSearchQuery by remember { mutableStateOf("") }
+    var allowedSearchQuery by remember { mutableStateOf("") }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshInstalledApps()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     val lockedToast = stringResource(R.string.rules_locked_toast)
     LaunchedEffect(state.lockedMessageFlag) {
@@ -150,17 +168,22 @@ fun RulesScreen(
             Tab(
                 selected = selectedTab == 0,
                 onClick = { selectedTab = 0 },
-                text = { Text(stringResource(R.string.rules_tab_schedules)) }
+                text = { Text(stringResource(R.string.rules_tab_apps), maxLines = 1) }
             )
             Tab(
                 selected = selectedTab == 1,
                 onClick = { selectedTab = 1 },
-                text = { Text(stringResource(R.string.rules_tab_limits)) }
+                text = { Text(stringResource(R.string.rules_tab_schedules), maxLines = 1) }
             )
             Tab(
                 selected = selectedTab == 2,
                 onClick = { selectedTab = 2 },
-                text = { Text(stringResource(R.string.rules_tab_allowed)) }
+                text = { Text(stringResource(R.string.rules_tab_limits), maxLines = 1) }
+            )
+            Tab(
+                selected = selectedTab == 3,
+                onClick = { selectedTab = 3 },
+                text = { Text(stringResource(R.string.rules_tab_allowed), maxLines = 1) }
             )
         }
 
@@ -176,6 +199,117 @@ fun RulesScreen(
         ) {
             when (selectedTab) {
                 0 -> {
+                    val sortedApps = state.installedApps
+                        .filter {
+                            appSearchQuery.isBlank() ||
+                                it.appName.contains(appSearchQuery, ignoreCase = true)
+                        }
+                        .sortedWith(
+                            compareByDescending<InstalledAppInfo> { it.packageName in state.distractingPackages }
+                                .thenBy { it.suggestedGroup == AppGroupPreset.CUSTOM }
+                                .thenBy { it.appName.lowercase() }
+                        )
+
+                    item {
+                        ExpressiveCard {
+                            Text(
+                                text = stringResource(R.string.rules_distracting_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextSecondary
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            StatusPill(
+                                text = stringResource(R.string.rules_distracting_count_fmt, state.distractingPackages.size),
+                                accentColor = if (state.distractingPackages.isEmpty()) AmberPause else EmeraldFocus,
+                                containerColor = if (state.distractingPackages.isEmpty()) AmberContainer else EmeraldContainer
+                            )
+                        }
+                    }
+
+                    item {
+                        Text(
+                            text = stringResource(R.string.rules_distracting_presets),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = TextSecondary
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            listOf(
+                                AppGroupPreset.SOCIAL to R.string.group_social,
+                                AppGroupPreset.VIDEO to R.string.group_video,
+                                AppGroupPreset.GAMES to R.string.group_games,
+                                AppGroupPreset.MESSAGING to R.string.group_messaging
+                            ).forEach { (group, labelRes) ->
+                                FilterChip(
+                                    selected = false,
+                                    onClick = { viewModel.selectGroupAsDistracting(group) },
+                                    label = { Text("+ " + stringResource(labelRes)) }
+                                )
+                            }
+                        }
+                    }
+
+                    item {
+                        OutlinedTextField(
+                            value = appSearchQuery,
+                            onValueChange = { appSearchQuery = it },
+                            placeholder = { Text(stringResource(R.string.search_apps_placeholder)) },
+                            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    if (sortedApps.isEmpty()) {
+                        item {
+                            ExpressiveCard {
+                                Text(
+                                    text = stringResource(R.string.onboarding_no_apps_found),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = TextSecondary
+                                )
+                            }
+                        }
+                    } else {
+                        items(sortedApps, key = { "distract_${it.packageName}" }) { app ->
+                            val selected = app.packageName in state.distractingPackages
+                            val groupLabel = when (app.suggestedGroup) {
+                                AppGroupPreset.SOCIAL -> stringResource(R.string.group_social)
+                                AppGroupPreset.VIDEO -> stringResource(R.string.group_video)
+                                AppGroupPreset.GAMES -> stringResource(R.string.group_games)
+                                AppGroupPreset.MESSAGING -> stringResource(R.string.group_messaging)
+                                AppGroupPreset.CUSTOM -> stringResource(R.string.group_custom)
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (selected) CoralContainer.copy(alpha = 0.45f) else ObsidianSurfaceElevated)
+                                    .clickable { viewModel.toggleDistractingPackage(app.packageName) }
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AppIconAvatar(packageName = app.packageName, appName = app.appName, size = 38.dp)
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(app.appName, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+                                    Text(groupLabel, style = MaterialTheme.typography.labelSmall, color = TextSecondary)
+                                }
+                                Checkbox(
+                                    checked = selected,
+                                    onCheckedChange = { viewModel.toggleDistractingPackage(app.packageName) },
+                                    colors = CheckboxDefaults.colors(checkedColor = CoralHard)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                1 -> {
                     item {
                         Text(
                             text = stringResource(R.string.rules_presets_title),
@@ -246,7 +380,7 @@ fun RulesScreen(
                     }
                 }
 
-                1 -> {
+                2 -> {
                     item {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -297,6 +431,10 @@ fun RulesScreen(
                 }
 
                 else -> {
+                    val filteredAllowed = state.installedApps.filter {
+                        allowedSearchQuery.isBlank() ||
+                            it.appName.contains(allowedSearchQuery, ignoreCase = true)
+                    }
                     item {
                         ExpressiveCard {
                             Text(
@@ -306,7 +444,18 @@ fun RulesScreen(
                             )
                         }
                     }
-                    items(state.installedApps, key = { it.packageName }) { app ->
+                    item {
+                        OutlinedTextField(
+                            value = allowedSearchQuery,
+                            onValueChange = { allowedSearchQuery = it },
+                            placeholder = { Text(stringResource(R.string.search_apps_placeholder)) },
+                            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    items(filteredAllowed, key = { it.packageName }) { app ->
                         val allowed = app.packageName in state.alwaysAllowedPackages
                         val groupLabel = when (app.suggestedGroup) {
                             AppGroupPreset.SOCIAL -> stringResource(R.string.group_social)
@@ -439,6 +588,7 @@ private fun RuleEditorDialog(
     var dailyLimit by remember { mutableStateOf(initial.dailyLimitMinutes.toString()) }
     var dailyOpens by remember { mutableStateOf(initial.dailyOpenLimit.toString()) }
     var selectedPackages by remember { mutableStateOf(initial.targetPackages) }
+    var editorSearch by remember { mutableStateOf("") }
 
     val dayLabels = listOf(
         stringResource(R.string.day_mon),
@@ -577,7 +727,27 @@ private fun RuleEditorDialog(
                     style = MaterialTheme.typography.labelMedium,
                     color = TextSecondary
                 )
-                installedApps.take(50).forEach { app ->
+                OutlinedTextField(
+                    value = editorSearch,
+                    onValueChange = { editorSearch = it },
+                    placeholder = { Text(stringResource(R.string.search_apps_placeholder)) },
+                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                val filteredEditorApps = remember(installedApps, editorSearch, selectedPackages) {
+                    installedApps
+                        .filter {
+                            editorSearch.isBlank() ||
+                                it.appName.contains(editorSearch, ignoreCase = true)
+                        }
+                        .sortedWith(
+                            compareByDescending<InstalledAppInfo> { it.packageName in selectedPackages }
+                                .thenBy { it.appName.lowercase() }
+                        )
+                }
+                filteredEditorApps.forEach { app ->
                     val checked = app.packageName in selectedPackages
                     Row(
                         modifier = Modifier

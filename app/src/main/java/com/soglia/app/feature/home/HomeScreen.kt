@@ -853,7 +853,26 @@ private fun QuickSessionSheetContent(
                 Text(stringResource(R.string.quick_sheet_no_apps_warning), style = MaterialTheme.typography.bodyMedium, color = AmberPause)
             }
         } else {
-            Text(stringResource(R.string.quick_sheet_target_apps, targetCount), style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onGoToRules() }
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.quick_sheet_target_apps, targetCount),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextSecondary
+                )
+                Text(
+                    text = stringResource(R.string.quick_sheet_edit_apps),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = EmeraldFocus
+                )
+            }
         }
 
         Text(stringResource(R.string.quick_sheet_duration_label), style = MaterialTheme.typography.labelLarge, color = TextSecondary)

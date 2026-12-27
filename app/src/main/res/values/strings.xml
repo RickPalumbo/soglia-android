@@ -125,9 +125,14 @@
     <!-- Rules -->
     <string name="rules_title">Regole di blocco</string>
     <string name="rules_hard_lock_banner">Hard Mode attivo: modifica e rimozione delle regole coperte sono bloccate fino a fine sessione.</string>
+    <string name="rules_tab_apps">App</string>
     <string name="rules_tab_schedules">Orari</string>
     <string name="rules_tab_limits">Limiti</string>
-    <string name="rules_tab_allowed">Sempre permesse</string>
+    <string name="rules_tab_allowed">Permesse</string>
+    <string name="rules_distracting_hint">Scegli quali app bloccare durante le sessioni rapide «Blocca ora» e come default per le nuove regole.</string>
+    <string name="rules_distracting_count_fmt">%1$d app selezionate per il blocco</string>
+    <string name="rules_distracting_presets">Aggiungi un gruppo in un tocco</string>
+    <string name="quick_sheet_edit_apps">Modifica</string>
     <string name="rules_add_schedule">Nuova fascia</string>
     <string name="rules_add_time_limit">Limite tempo</string>
     <string name="rules_add_open_limit">Limite aperture</string>
