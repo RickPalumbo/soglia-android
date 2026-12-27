@@ -12,6 +12,7 @@ captures/
 # Signing & secrets
 *.keystore
 *.jks
+keystore.properties
 google-services.json
 
 # Logs & OS noise

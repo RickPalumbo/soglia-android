@@ -1,5 +1,6 @@
 # Soglia 2.0 — Privacy-First Android Focus & Wellness App
 
+[![CI](https://github.com/RickPalumbo/soglia-android/actions/workflows/ci.yml/badge.svg)](https://github.com/RickPalumbo/soglia-android/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/Android-API%2026--36-10B981?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-6366F1?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-06B6D4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
@@ -87,6 +88,26 @@ flowchart LR
 6. **Zero-Polling Analytics:** `UsageStatsManager` is queried lazily with a 60-second in-memory cache (never on a 1-second loop), only when a `TIME_LIMIT` rule covers the foreground app or when the user opens Analytics.
 7. **Graceful Alarm Fallbacks & Room Migration:** `AlarmScheduler` checks `canScheduleExactAlarms()` on API 31+ and falls back to `setAndAllowWhileIdle`. v2.0 introduces `MIGRATION_1_2` cleanly without destructive fallbacks.
 8. **Hard-Mode Resilience & Safety Net:** System whitelist permanently excludes dialers/emergency, `SystemUI`, active IME, default launcher, and Soglia itself. Optional *Hard Mode Settings Guard* blocks *App Info*, *Accessibility*, and *Date & Time* during Hard Mode only.
+
+---
+
+## Automatic Updates (GitHub Releases + Obtainium)
+
+Soglia keeps **zero `INTERNET` permission** inside the app. Play-Store-style updates are handled cleanly via signed **GitHub Releases** + [**Obtainium**](https://github.com/ImranR98/Obtainium):
+
+1. Install **Obtainium** once on your Android device.
+2. Tap **Add App**, paste `https://github.com/RickPalumbo/soglia-android`, and tap **Add**.
+3. Obtainium automatically checks for new releases, notifies you when an update is published, and installs the consistently signed APK in-place without losing data.
+
+> **Publishing a new release (maintainer workflow):**
+> Bump `versionCode` and `versionName` in `app/build.gradle.kts`, commit, then push a `v*` tag:
+> ```bash
+> git tag -a v2.0.1 -m "Release Soglia 2.0.1"
+> git push origin v2.0.1
+> ```
+> GitHub Actions (`.github/workflows/release.yml`) automatically runs JVM unit tests, decodes the encrypted release keystore from repository secrets, builds `soglia-v2.0.1.apk`, and publishes the GitHub Release.
+
+> *Note:* Moving once from a locally debug-signed APK to the release-signed APK requires a one-time uninstall; all subsequent updates from `v2.0.0` onward preserve data automatically.
 
 ---
 
