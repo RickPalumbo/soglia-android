@@ -1,0 +1,20 @@
+# Gradle & Android build outputs
+*.iml
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing & secrets
+*.keystore
+*.jks
+google-services.json
+
+# Logs & OS noise
+*.log
+.DS_Store
+Thumbs.db

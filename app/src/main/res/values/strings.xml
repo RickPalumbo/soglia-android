@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General -->
+    <string name="app_name">Soglia</string>
+    <string name="app_tagline">Proteggi la tua attenzione. Tutto resta sul telefono.</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_save">Salva</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_enable">Attiva</string>
+    <string name="action_open_settings">Apri</string>
+    <string name="action_copy">Copia</string>
+    <string name="action_copied">Comando copiato negli appunti</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_skip_for_now">Più tardi</string>
+    <string name="action_start_now">Avvia ora</string>
+    <string name="action_add">Aggiungi</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Oggi</string>
+    <string name="nav_rules">Regole</string>
+    <string name="nav_analytics">Analisi</string>
+    <string name="nav_brain_dump">Note</string>
+    <string name="nav_settings">Altro</string>
+
+    <!-- Services, Admin, Tile & Widget -->
+    <string name="accessibility_service_label">Soglia — Protezione Focus</string>
+    <string name="accessibility_service_description">Rileva quale app viene aperta per applicare le tue regole di blocco locali. Zero server, zero tracciamento: non legge mai password, messaggi o tasti digitati.</string>
+    <string name="device_admin_label">Soglia — Protezione Hard Mode</string>
+    <string name="device_admin_description">Impedisce la disinstallazione accidentale di Soglia durante le sessioni Hard Mode. Non può cancellare dati né bloccare il dispositivo.</string>
+    <string name="qs_tile_label">Focus 45 min</string>
+    <string name="qs_tile_active_subtitle">Attiva • %1$s</string>
+    <string name="qs_tile_idle_subtitle">Tocca per avviare</string>
+    <string name="widget_name">Soglia Focus</string>
+    <string name="widget_description">Stato della sessione focus, serie giornaliera e tempo recuperato.</string>
+    <string name="widget_status_idle">Pronto per il focus</string>
+    <string name="widget_status_active">Focus attivo • %1$s</string>
+    <string name="widget_status_hard">Hard Mode • %1$s</string>
+    <string name="widget_streak_value">%1$d giorni</string>
+    <string name="widget_reclaimed_value">%1$d min recuperati</string>
+    <string name="widget_action_start">Focus 45m</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_session_name">Sessioni Focus</string>
+    <string name="notif_channel_session_desc">Stato discreto della sessione focus o Pomodoro in corso.</string>
+    <string name="notif_channel_alert_name">Avvisi protezione</string>
+    <string name="notif_channel_alert_desc">Avvisa se il servizio di Accessibilità viene disattivato durante una sessione.</string>
+    <string name="notif_accessibility_disabled_title">Protezione sospesa</string>
+    <string name="notif_accessibility_disabled_body">Il servizio di Accessibilità è stato disattivato durante la sessione focus. Tocca per riattivarlo.</string>
+    <string name="notif_pomodoro_break_title">Pausa Pomodoro</string>
+    <string name="notif_pomodoro_break_body">Riposa gli occhi per %1$d min. Il prossimo blocco riprenderà in automatico.</string>
+    <string name="notif_pomodoro_work_title">Si torna al focus</string>
+    <string name="notif_pomodoro_work_body">Fase di lavoro da %1$d min avviata.</string>
+    <string name="notif_session_ended_title">Sessione completata</string>
+    <string name="notif_session_ended_body">Ottimo lavoro. Hai protetto la tua attenzione.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_indicator">Passaggio %1$d di 3</string>
+    <string name="onboarding_title_1">Riprendi il controllo del tuo tempo</string>
+    <string name="onboarding_body_1">Soglia crea uno spazio calmo prima delle app che ti distraggono. Tutto funziona al 100% sul dispositivo: nessun account, nessun cloud, nessun abbonamento.</string>
+    <string name="onboarding_pill_local">100% Locale</string>
+    <string name="onboarding_pill_battery">Zero polling</string>
+    <string name="onboarding_pill_hard">Hard Mode reale</string>
+    <string name="onboarding_title_2">Scegli le app che ti distraggono</string>
+    <string name="onboarding_body_2">Potrai modificarle o organizzarle in gruppi in qualsiasi momento. Le app essenziali restano sempre permesse.</string>
+    <string name="onboarding_selected_count">%1$d app selezionate</string>
+    <string name="onboarding_no_apps_found">Nessuna app trovata. Puoi aggiungerne in seguito dalla sezione Regole.</string>
+    <string name="onboarding_title_3">Configura i permessi chiave</string>
+    <string name="onboarding_body_3">Attiva almeno Accessibilità e Accesso utilizzo per rendere il blocco affidabile. Gli altri permessi sono opzionali.</string>
+    <string name="onboarding_finish">Inizia con Soglia</string>
+
+    <!-- Home -->
+    <string name="home_greeting_idle">Spazio libero per concentrarti</string>
+    <string name="home_greeting_active">Sessione in corso</string>
+    <string name="home_greeting_hard">Deep Focus attivo</string>
+    <string name="home_accessibility_warning_title">Servizio Accessibilità non attivo</string>
+    <string name="home_accessibility_warning_body">Senza questo permesso Soglia non può intercettare le app bloccate.</string>
+    <string name="home_accessibility_warning_cta">Attiva ora</string>
+    <string name="home_active_pomodoro_work">Pomodoro • Lavoro</string>
+    <string name="home_active_pomodoro_break">Pomodoro • Pausa</string>
+    <string name="home_active_hard_locked">Bloccata fino al termine (Hard Mode)</string>
+    <string name="home_active_ends_at">Termina alle %1$s</string>
+    <string name="home_active_passes_left">Emergency Pass rimasti: %1$d/%2$d</string>
+    <string name="home_end_session">Termina</string>
+    <string name="home_quick_block_cta">Blocca ora</string>
+    <string name="home_quick_block_subtitle">Avvia una sessione immediata o un ciclo Pomodoro</string>
+    <string name="home_metric_focus_score">Focus Score</string>
+    <string name="home_metric_reclaimed">Recuperati oggi</string>
+    <string name="home_metric_streak">Serie attiva</string>
+    <string name="home_metric_minutes_fmt">%1$d min</string>
+    <string name="home_metric_days_fmt">%1$d gg</string>
+    <string name="home_brain_dump_card_title">Parcheggio pensieri</string>
+    <string name="home_brain_dump_card_subtitle">%1$d appunti pronti per la revisione</string>
+    <string name="home_brain_dump_card_empty">Nessun pensiero parcheggiato al momento</string>
+    <string name="home_permissions_card_title">Stato permessi</string>
+    <string name="home_permissions_all_ok">Tutto pronto</string>
+    <string name="home_permissions_missing_count">%1$d da completare</string>
+    <string name="home_permissions_manage">Gestisci tutti e guida sideload</string>
+
+    <!-- Quick Focus Sheet -->
+    <string name="quick_sheet_title">Nuova sessione Focus</string>
+    <string name="quick_sheet_duration_label">Durata rapida</string>
+    <string name="quick_sheet_custom_minutes">Personalizzata (min)</string>
+    <string name="quick_sheet_pomodoro_toggle">Modalità Pomodoro</string>
+    <string name="quick_sheet_pomodoro_work">Lavoro: %1$d min</string>
+    <string name="quick_sheet_pomodoro_break">Pausa: %1$d min</string>
+    <string name="quick_sheet_pomodoro_keep_blocked">Mantieni bloccate le app anche in pausa</string>
+    <string name="quick_sheet_level_label">Livello di protezione</string>
+    <string name="quick_sheet_emergency_passes">Emergency Pass (5 min, attesa 20s)</string>
+    <string name="quick_sheet_dnd_toggle">Attiva Non Disturbare</string>
+    <string name="quick_sheet_target_apps">App protette: %1$d</string>
+    <string name="quick_sheet_no_apps_warning">Seleziona almeno un\'app distraente in Regole prima di avviare.</string>
+
+    <!-- Protection Levels -->
+    <string name="level_light">Leggero</string>
+    <string name="level_light_desc">Pausa consapevole con respiro da 8s e sblocco temporaneo da 5 min.</string>
+    <string name="level_standard">Standard</string>
+    <string name="level_standard_desc">Richiede attesa di 30s e conferma intenzionale per sbloccare.</string>
+    <string name="level_hard">Hard Mode</string>
+    <string name="level_hard_desc">Non cancellabile fino a fine timer. Regole bloccate.</string>
+
+    <!-- Rules -->
+    <string name="rules_title">Regole di blocco</string>
+    <string name="rules_hard_lock_banner">Hard Mode attivo: modifica e rimozione delle regole coperte sono bloccate fino a fine sessione.</string>
+    <string name="rules_tab_schedules">Orari</string>
+    <string name="rules_tab_limits">Limiti</string>
+    <string name="rules_tab_allowed">Sempre permesse</string>
+    <string name="rules_add_schedule">Nuova fascia</string>
+    <string name="rules_add_time_limit">Limite tempo</string>
+    <string name="rules_add_open_limit">Limite aperture</string>
+    <string name="rules_presets_title">Preset rapidi</string>
+    <string name="rules_preset_study">Studio (14:00 – 18:00)</string>
+    <string name="rules_preset_sleep">Sonno (23:00 – 07:30)</string>
+    <string name="rules_preset_morning">Mattina Detox (06:30 – 09:30)</string>
+    <string name="rules_empty_schedules">Nessuna fascia oraria configurata. Usa un preset o creane una.</string>
+    <string name="rules_empty_limits">Nessun limite giornaliero impostato.</string>
+    <string name="rules_time_limit_fmt">Max %1$d min/giorno</string>
+    <string name="rules_open_limit_fmt">Max %1$d aperture/giorno</string>
+    <string name="rules_always_allowed_hint">Telefono, emergenze, SystemUI, tastiera e launcher sono sempre esclusi dal blocco a livello di sistema. Qui puoi aggiungere mappe, banca, authenticator, note e calendario.</string>
+    <string name="rules_editor_title">Configura regola</string>
+    <string name="rules_editor_name">Nome regola</string>
+    <string name="rules_editor_start_time">Inizio</string>
+    <string name="rules_editor_end_time">Fine</string>
+    <string name="rules_editor_overnight_hint">Attraversa la mezzanotte</string>
+    <string name="rules_editor_days">Giorni attivi</string>
+    <string name="rules_editor_group">Gruppo app</string>
+    <string name="rules_editor_daily_minutes">Limite giornaliero (minuti)</string>
+    <string name="rules_editor_daily_opens">Aperture massime al giorno</string>
+    <string name="rules_editor_select_apps">Seleziona app (%1$d)</string>
+    <string name="rules_locked_toast">Impossibile modificare durante Hard Mode</string>
+
+    <!-- App Group Presets -->
+    <string name="group_social">Social</string>
+    <string name="group_video">Video / Streaming</string>
+    <string name="group_games">Giochi</string>
+    <string name="group_messaging">Messaggistica</string>
+    <string name="group_custom">Personalizzato</string>
+
+    <!-- Days short -->
+    <string name="day_mon">L</string>
+    <string name="day_tue">M</string>
+    <string name="day_wed">M</string>
+    <string name="day_thu">G</string>
+    <string name="day_fri">V</string>
+    <string name="day_sat">S</string>
+    <string name="day_sun">D</string>
+
+    <!-- Block Screen -->
+    <string name="block_title_default">Prenditi un respiro</string>
+    <string name="block_title_hard">Deep Focus attivo</string>
+    <string name="block_title_settings_guard">Impostazioni protette</string>
+    <string name="block_title_content_filter">Sezione distrazione bloccata</string>
+    <string name="block_subtitle_remaining">Rimanente: %1$s</string>
+    <string name="block_subtitle_until">Bloccata fino alle %1$s</string>
+    <string name="block_subtitle_settings_guard">In Hard Mode la modifica di Info app, Accessibilità e Data/Ora è sospesa. Le chiamate d\'emergenza funzionano sempre.</string>
+    <string name="block_return_home">Torna al focus</string>
+    <string name="block_breathe_in">Inspira</string>
+    <string name="block_breathe_hold">Trattieni</string>
+    <string name="block_breathe_out">Espira</string>
+    <string name="block_reason_prompt">Perché stai aprendo questa app?</string>
+    <string name="block_reason_study">Studio / Lavoro</string>
+    <string name="block_reason_urgent">Urgenza</string>
+    <string name="block_reason_habit">Abitudine</string>
+    <string name="block_reason_boredom">Noia</string>
+    <string name="block_light_unlock_cta">Sblocca per 5 min</string>
+    <string name="block_light_wait_fmt">Respira ancora %1$ds…</string>
+    <string name="block_standard_wait_fmt">Pausa di attrito: %1$ds</string>
+    <string name="block_standard_phrase_prompt">Scrivi esattamente per confermare:</string>
+    <string name="block_standard_phrase_target">scelgo consapevolmente</string>
+    <string name="block_standard_hold_cta">Tieni premuto 5s per sbloccare (5 min)</string>
+    <string name="block_standard_unlock_cta">Conferma sblocco (5 min)</string>
+    <string name="block_hard_no_passes">Nessun Emergency Pass disponibile per questa sessione.</string>
+    <string name="block_hard_emergency_cta">Usa Emergency Pass (%1$d rimasti)</string>
+    <string name="block_hard_emergency_wait_fmt">Attesa di sicurezza: %1$ds…</string>
+    <string name="block_hard_emergency_confirm">Attiva pass da 5 min</string>
+    <string name="block_brain_dump_placeholder">Parcheggia un pensiero veloce…</string>
+    <string name="block_brain_dump_saved">Salvato nella inbox locale</string>
+
+    <!-- Friction Dialog (from Home ending session early) -->
+    <string name="friction_end_title">Terminare in anticipo?</string>
+    <string name="friction_end_body">Stai interrompendo una sessione Standard. Attendi il conto alla rovescia e scrivi la frase di conferma per uscire.</string>
+    <string name="friction_end_confirm">Termina sessione</string>
+
+    <!-- Analytics -->
+    <string name="analytics_title">Analisi locale</string>
+    <string name="analytics_usage_missing">Concedi «Accesso utilizzo» per vedere il tempo schermo e le app più usate.</string>
+    <string name="analytics_score_formula_title">Come viene calcolato il Focus Score</string>
+    <string name="analytics_score_formula_desc">Base 50 + fino a +35 per minuti in Focus (target 180 min) + fino a +15 per serie attiva (3 pt/giorno) − fino a 50 per tempo sulle app distraenti (max a 150 min).</string>
+    <string name="analytics_breakdown_base">Base: %1$d</string>
+    <string name="analytics_breakdown_focus">Focus: +%1$d</string>
+    <string name="analytics_breakdown_streak">Serie: +%1$d</string>
+    <string name="analytics_breakdown_penalty">Distrazione: −%1$d</string>
+    <string name="analytics_weekly_title">Ultimi 7 giorni</string>
+    <string name="analytics_screen_time_today">Tempo schermo oggi</string>
+    <string name="analytics_reclaimed_today">Tempo recuperato</string>
+    <string name="analytics_top_apps_title">App più usate oggi</string>
+    <string name="analytics_no_usage_data">Nessun dato disponibile per oggi.</string>
+    <string name="analytics_opens_fmt">%1$d aperture</string>
+
+    <!-- Brain Dump -->
+    <string name="brain_dump_title">Parcheggio pensieri</string>
+    <string name="brain_dump_session_banner">Sessione attiva: puoi annotare nuovi impulsi, ma rivedi gli appunti con calma quando avrai finito.</string>
+    <string name="brain_dump_add_placeholder">Scrivi qualcosa da ricordare dopo…</string>
+    <string name="brain_dump_empty">La tua inbox è pulita. Quando ti viene un impulso durante il focus, parcheggialo qui.</string>
+    <string name="brain_dump_resolved_section">Completati</string>
+
+    <!-- Permissions & Disclosure -->
+    <string name="permissions_title">Permessi e Privacy</string>
+    <string name="perm_accessibility_title">Servizio di Accessibilità</string>
+    <string name="perm_accessibility_desc">Essenziale per rilevare e bloccare le app distraenti in tempo reale.</string>
+    <string name="perm_usage_title">Accesso utilizzo</string>
+    <string name="perm_usage_desc">Calcola limiti giornalieri, aperture e statistiche locali.</string>
+    <string name="perm_overlay_title">Mostra sopra altre app</string>
+    <string name="perm_overlay_desc">Riduce il flash visivo e copre video in Picture-in-Picture.</string>
+    <string name="perm_notifications_title">Notifiche</string>
+    <string name="perm_notifications_desc">Avvisi discreti se la protezione viene disattivata o cambia fase Pomodoro.</string>
+    <string name="perm_dnd_title">Non Disturbare</string>
+    <string name="perm_dnd_desc">Opzionale: silenzia le notifiche durante le sessioni Focus rispettando le eccezioni.</string>
+    <string name="perm_battery_title">Batteria senza restrizioni</string>
+    <string name="perm_battery_desc">Impedisce al sistema di terminare Soglia in background.</string>
+    <string name="perm_device_admin_title">Amministratore dispositivo</string>
+    <string name="perm_device_admin_desc">Opzionale: impedisce la disinstallazione accidentale in Hard Mode.</string>
+    <string name="perm_exact_alarm_title">Sveglie esatte</string>
+    <string name="perm_exact_alarm_desc">Garantisce transizioni puntuali per fine timer, Pomodoro e fasce orarie.</string>
+    <string name="perm_status_ok">Attivo</string>
+    <string name="perm_status_missing">Da attivare</string>
+    <string name="perm_status_optional">Opzionale</string>
+
+    <string name="disclosure_title">Informativa trasparente sull\'Accessibilità</string>
+    <string name="disclosure_body">Soglia utilizza l\'API AccessibilityService di Android esclusivamente per:\n\n• Leggere il nome del pacchetto dell\'app in primo piano (e finestre PiP/split-screen) per applicare le tue regole di blocco.\n• Se attivi esplicitamente i filtri opzionali, rilevare se ti trovi su YouTube Shorts, Instagram Reels, un dominio browser bloccato o su schermate protette durante Hard Mode.\n\nCosa NON fa mai Soglia:\n• Non raccoglie né invia alcun dato fuori dal telefono (zero internet).\n• Non legge password, messaggi privati, contatti o tasti digitati.\n• Non include pubblicità, tracciamento né account.</string>
+    <string name="disclosure_accept">Ho capito, apri Impostazioni</string>
+
+    <string name="restricted_guide_title">APK installato manualmente? (Android 13–16+)</string>
+    <string name="restricted_guide_body">Se il pulsante Accessibilità appare disabilitato con «Impostazione con restrizioni»:\n\n1. Apri Impostazioni → App → Soglia.\n2. Tocca il menu ⋮ in alto a destra.\n3. Seleziona «Consenti impostazioni con restrizioni» e conferma con impronta/PIN.\n4. Torna qui e attiva il servizio di Accessibilità di Soglia.</string>
+    <string name="restricted_guide_open_app_info">Apri Info app</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_section_resistance">Resistenza ai bypass</string>
+    <string name="settings_guard_title">Guardia Impostazioni in Hard Mode</string>
+    <string name="settings_guard_desc">Durante Hard Mode blocca l\'accesso a Info app, Accessibilità e Data/Ora (mai chiamate d\'emergenza).</string>
+    <string name="settings_device_admin_title">Protezione anti-disinstallazione</string>
+    <string name="settings_device_admin_desc">Attiva Device Admin per evitare la rimozione dell\'app durante il focus.</string>
+    <string name="settings_dnd_title">Non Disturbare automatico</string>
+    <string name="settings_dnd_desc">Attiva DND durante le sessioni Focus rispettando le chiamate prioritarie.</string>
+    <string name="settings_section_modular">Filtri modulari (opzionali)</string>
+    <string name="settings_shorts_title">Blocca YouTube Shorts</string>
+    <string name="settings_shorts_desc">Rilevamento difensivo locale. Lascia funzionare i video normali.</string>
+    <string name="settings_reels_title">Blocca Instagram Reels</string>
+    <string name="settings_reels_desc">Intercetta la scheda Reels mantenendo disponibili i messaggi se vuoi.</string>
+    <string name="settings_domains_title">Blocco domini nei browser</string>
+    <string name="settings_domains_desc">Controlla la barra indirizzi in Chrome, Brave, Firefox, Edge, Opera e Samsung Internet.</string>
+    <string name="settings_domain_placeholder">es. reddit.com</string>
+    <string name="settings_section_general">Preferenze</string>
+    <string name="settings_reset_hour_title">Ora reset limiti giornalieri</string>
+    <string name="settings_reset_hour_fmt">Ogni giorno alle %1$02d:00</string>
+    <string name="settings_section_grayscale">Scala di grigi (avanzato)</string>
+    <string name="settings_grayscale_title">Attiva Scala di grigi durante il Focus</string>
+    <string name="settings_grayscale_granted">Permesso WRITE_SECURE_SETTINGS rilevato.</string>
+    <string name="settings_grayscale_missing">Richiede un comando ADB una tantum (opzionale, mai obbligatorio):</string>
+    <string name="settings_privacy_footer">Soglia 2.0 • 100% locale, zero backend, zero login, zero tracciamento.</string>
+    <string name="settings_open_permissions">Stato permessi e guida sideload</string>
+
+    <!-- Soglia 2.0: Live Unified Timer, Encouragement, Friendly UX & Wellness Reminders -->
+    <string name="notif_channel_wellness_name">Promemoria benessere</string>
+    <string name="notif_channel_wellness_desc">Avvisi gentili e locali come bere acqua, riposare gli occhi o correggere la postura.</string>
+    <string name="search_apps_placeholder">Cerca app per nome…</string>
+    <string name="home_elapsed_badge">Attivo da %1$s</string>
+    <string name="home_add_extra_focus">Aggiungi Focus extra</string>
+    <string name="home_upcoming_today">Prossimo blocco: %1$s alle %2$s</string>
+    <string name="home_upcoming_next">Prossimo blocco: %1$s (%2$s)</string>
+    <string name="preset_quick_break">Pausa</string>
+    <string name="preset_quick_pomodoro">Pomodoro</string>
+    <string name="preset_quick_focus">Focus</string>
+    <string name="preset_quick_custom">Custom</string>
+    <string name="encourage_starting">Ottimo inizio — già %1$s di calma</string>
+    <string name="encourage_flowing">Stai andando benissimo: %1$s di fila!</string>
+    <string name="encourage_deep_flow">Flusso profondo attivo da %1$s ✨</string>
+    <string name="encourage_master">Costanza incredibile: %1$s senza distrazioni</string>
+    <string name="encourage_sub_apps">%1$d app protette in questa sessione</string>
+    <string name="encourage_sub_scheduled">Blocco programmato attivo • %1$d app protette</string>
+    <string name="home_permissions_healthy_pill">Protezione attiva e configurata</string>
+    <string name="home_wellness_subtitle">Ogni %1$d min • %2$d fatti oggi</string>
+    <string name="home_wellness_manage">Configura acqua, occhi, postura e respiri</string>
+
+    <string name="wellness_title">Promemoria benessere</string>
+    <string name="wellness_subtitle">Avvisi leggeri e locali per prenderti cura di te mentre studi o lavori. Nessuna notifica notturna.</string>
+    <string name="wellness_quiet_hours_badge">Silenzio notturno: 22:00 – 08:00</string>
+    <string name="wellness_add_cta">Nuovo promemoria</string>
+    <string name="wellness_completed_today_fmt">%1$d fatti oggi</string>
+    <string name="wellness_mark_done">Fatto</string>
+    <string name="wellness_interval_label">Frequenza</string>
+    <string name="wellness_only_during_focus">Solo durante un blocco o sessione Focus</string>
+    <string name="wellness_dialog_title">Nuovo promemoria</string>
+    <string name="wellness_dialog_name">Titolo (es. Stretching)</string>
+    <string name="wellness_dialog_message">Messaggio gentile</string>
+    <string name="wellness_icon_water">Acqua</string>
+    <string name="wellness_icon_eyes">Occhi</string>
+    <string name="wellness_icon_posture">Postura</string>
+    <string name="wellness_icon_breathe">Respiro</string>
+    <string name="wellness_icon_custom">Altro</string>
+</resources>

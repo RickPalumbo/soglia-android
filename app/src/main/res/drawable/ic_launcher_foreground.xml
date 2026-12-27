@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist threshold arch + emerald horizon representing Soglia -->
+    <path
+        android:pathData="M30,72V50C30,36.745 40.745,26 54,26C67.255,26 78,36.745 78,50V72"
+        android:strokeWidth="6.5"
+        android:strokeColor="#10B981"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M24,72H84"
+        android:strokeWidth="5"
+        android:strokeColor="#E6EDF3"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M54,48m-6,0a6,6 0 1,0 12,0a6,6 0 1,0 -12,0" />
+</vector>
