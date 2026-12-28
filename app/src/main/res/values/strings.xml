@@ -224,6 +224,26 @@
     <string name="analytics_top_apps_title">App più usate oggi</string>
     <string name="analytics_no_usage_data">Nessun dato disponibile per oggi.</string>
     <string name="analytics_opens_fmt">%1$d aperture</string>
+    <string name="analytics_subtitle_local">Elaborazione 100% locale sul dispositivo</string>
+    <string name="analytics_refresh_cd">Aggiorna statistiche</string>
+    <string name="analytics_score_tier_excellent">Focus eccellente</string>
+    <string name="analytics_score_tier_good">Buon equilibrio</string>
+    <string name="analytics_score_tier_growing">In crescita</string>
+    <string name="analytics_score_tier_distracted">Molte distrazioni</string>
+    <string name="analytics_kpi_focus_today">In Focus oggi</string>
+    <string name="analytics_kpi_streak">Serie attiva</string>
+    <string name="analytics_kpi_blocks_fmt">%1$d tentativi fermati</string>
+    <string name="analytics_balance_title">Bilancio attenzione</string>
+    <string name="analytics_balance_focus">Focus</string>
+    <string name="analytics_balance_useful">App utili</string>
+    <string name="analytics_balance_distracting">Distraenti</string>
+    <string name="analytics_chart_mode_bars">Tempo</string>
+    <string name="analytics_chart_mode_score">Score</string>
+    <string name="analytics_chart_today">Oggi</string>
+    <string name="analytics_chart_selected_fmt">Focus %1$s • Distraenti %2$s • Score %3$d</string>
+    <string name="analytics_filter_all">Tutte</string>
+    <string name="analytics_filter_distracting">Solo distraenti</string>
+    <string name="analytics_empty_distracting_usage">Nessuna app distraente usata oggi 🎉</string>
 
     <!-- Brain Dump -->
     <string name="brain_dump_title">Parcheggio pensieri</string>

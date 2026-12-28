@@ -5,6 +5,7 @@ import com.soglia.app.core.model.DailyUsagePoint
 import com.soglia.app.core.model.FocusScoreBreakdown
 import com.soglia.app.core.time.ClockProvider
 import com.soglia.app.core.util.InstalledAppsProvider
+import com.soglia.app.core.util.SystemWhitelistProvider
 import com.soglia.app.data.local.db.AppOpenEventDao
 import com.soglia.app.data.local.db.DailyFocusLogDao
 import com.soglia.app.data.local.db.DailyFocusLogEntity
@@ -20,7 +21,10 @@ import javax.inject.Singleton
 data class AnalyticsSnapshot(
     val focusScore: FocusScoreBreakdown,
     val totalScreenTimeMinutes: Int,
+    val focusedMinutesToday: Int,
+    val distractingMinutesToday: Int,
     val reclaimedMinutesToday: Int,
+    val blockedAttemptsToday: Int,
     val streakDays: Int,
     val topApps: List<AppUsageSummary>,
     val weeklyTrend: List<DailyUsagePoint>
@@ -30,6 +34,7 @@ data class AnalyticsSnapshot(
 class AnalyticsRepository @Inject constructor(
     private val usageStatsDataSource: UsageStatsDataSource,
     private val installedAppsProvider: InstalledAppsProvider,
+    private val systemWhitelistProvider: SystemWhitelistProvider,
     private val appOpenEventDao: AppOpenEventDao,
     private val dailyFocusLogDao: DailyFocusLogDao,
     private val focusRepository: FocusRepository,
@@ -76,9 +81,11 @@ class AnalyticsRepository @Inject constructor(
             )
         )
 
+        val systemProtected = systemWhitelistProvider.getProtectedPackages()
         val topApps = todayUsageMap.entries
+            .filter { (pkg, _) -> pkg !in systemProtected }
             .sortedByDescending { it.value }
-            .take(10)
+            .take(15)
             .map { (pkg, mins) ->
                 AppUsageSummary(
                     packageName = pkg,
@@ -126,7 +133,10 @@ class AnalyticsRepository @Inject constructor(
         return AnalyticsSnapshot(
             focusScore = scoreBreakdown,
             totalScreenTimeMinutes = totalScreenMinutes,
+            focusedMinutesToday = focusedMinutes,
+            distractingMinutesToday = distractingMinutes,
             reclaimedMinutesToday = reclaimedToday,
+            blockedAttemptsToday = blockedAttempts,
             streakDays = settings.currentStreakDays,
             topApps = topApps,
             weeklyTrend = trend
